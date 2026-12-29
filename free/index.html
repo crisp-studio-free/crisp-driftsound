@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crisp DriftSound — Free 8D Ambient Demo</title>
+<meta name="description" content="Crisp DriftSound free demo — three calm ambient presets with a live 8D orbit, synthesized in your browser. No audio files, no accounts.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="free">
+<a class="skip" href="#player">Skip to player</a>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <ellipse cx="12" cy="12" rx="10.4" ry="4.4" transform="rotate(-28 12 12)" fill="none" stroke="currentColor" stroke-width="1.15"/>
+      <circle cx="12" cy="12" r="3.6" fill="currentColor"/>
+      <circle cx="20.4" cy="7.3" r="1.55" fill="currentColor"/>
+    </svg>
+    <span class="brand-name">DriftSound</span>
+    <span class="brand-by">Free demo</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn tbtn-icon" id="btn-theme" type="button" aria-label="Switch to dark theme" title="Switch theme">
+      <svg class="ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 1.8v1.9M10 16.3v1.9M1.8 10h1.9M16.3 10h1.9M4.2 4.2l1.35 1.35M14.45 14.45l1.35 1.35M15.8 4.2l-1.35 1.35M5.55 14.45L4.2 15.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <svg class="ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 12.4A6.6 6.6 0 0 1 7.6 4.2a6.6 6.6 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <span id="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="label">Free demo · 3 of 9 presets</p>
+    <h1>Ambient sound that drifts around you, synthesized in your browser.</h1>
+    <p class="hero-sub">Three calm presets with a live 8D orbit — built from pure math, with no audio files to download. The Pro pack adds eight voices, nine presets, a sleep timer with fade-out, WAV export and ten offline tracks.</p>
+  </section>
+
+  <section class="player" id="player" aria-label="Player">
+    <div class="scope-wrap">
+      <canvas id="scope" aria-hidden="true"></canvas>
+      <div class="scope-meta">
+        <div class="scope-now">
+          <span class="label">Now playing</span>
+          <span class="scope-title" id="now-title">Rain + Brown Noise</span>
+        </div>
+        <div class="scope-status" id="now-state"><i class="dot"></i><span>Ready</span></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="play-row">
+        <button type="button" id="btn-play" class="play" aria-label="Play">
+          <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.2v13.6L19.4 12 8.2 5.2Z" fill="currentColor"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.2" width="3.4" height="13.6" rx="0.8" fill="currentColor"/><rect x="13.6" y="5.2" width="3.4" height="13.6" rx="0.8" fill="currentColor"/></svg>
+        </button>
+        <div class="play-text">
+          <div class="play-title" id="play-title">Play</div>
+          <div class="play-sub" id="play-sub">Space</div>
+        </div>
+      </div>
+
+      <section class="block" aria-label="Master volume">
+        <div class="block-head">
+          <span class="label">Master</span>
+          <output class="readout" id="master-out" for="master">80</output>
+        </div>
+        <input class="slider" id="master" type="range" min="0" max="100" value="80" step="1" aria-label="Master volume">
+        <div class="hint" id="master-hint">M — mute</div>
+      </section>
+
+      <section class="block" aria-label="8D orbit">
+        <div class="block-head">
+          <span class="label">8D Orbit</span>
+          <button class="switch" id="orbit-toggle" type="button" role="switch" aria-checked="true" aria-label="8D Orbit"><span></span></button>
+        </div>
+        <div class="block-head block-head-sub">
+          <span class="hint">Depth</span>
+          <output class="readout" id="depth-out" for="depth">55</output>
+        </div>
+        <input class="slider" id="depth" type="range" min="0" max="100" value="55" step="1" aria-label="8D depth">
+        <p class="hint">Figure-8 pan — left to right at <i>f</i>, near to far at <i>2f</i>.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="preset-section" aria-label="Presets">
+    <div class="sec-head">
+      <h2 class="label">Presets</h2>
+      <span class="label-sub">3 free mixes</span>
+    </div>
+    <ol class="preset-list" id="preset-list"></ol>
+  </section>
+
+  <footer class="free-foot">
+    <p class="free-pro">Pro adds the full 8-voice mixer, nine presets, a sleep timer with fade-out, WAV export and a 10-track offline audio pack.</p>
+    <p><a class="pro-link" href="https://crisp-studio-hub.pages.dev/">Get the Pro pack →</a></p>
+    <p class="mono">Space play / pause · M mute · 100% local</p>
+  </footer>
+</main>
+
+<script src="engine.js"></script>
+<script src="channels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
